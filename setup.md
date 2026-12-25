@@ -1,10 +1,21 @@
 # Setup guide — Energy Glucose XL
-Supported devices: Garmin fēnix 8 Pro 47 mm AMOLED and Enduro 3. Energy XL Home is a separate optional app. Both integrations are independent and disabled by default.
+
+This guide covers fēnix 8 Pro (47 mm AMOLED) and Enduro 3. Check the store listing for compatibility with your exact watch. Energy XL Home is a separate optional app. The glucose and Homey integrations are independent and disabled by default.
+
+## Install or update from Connect IQ
+
+1. Pair your watch with your phone in Garmin Connect and check that it is connected.
+2. On your phone, open [Energy Glucose XL in the Connect IQ Store](https://apps.garmin.com/en-US/apps/eaca2f0f-b37c-4076-be89-7808847560a7) and select the correct watch.
+3. Choose **Install**, or **Update** if Connect IQ offers an update for your installed store version. Allow the watch to sync.
+4. Select **Energy Glucose XL** in the watch-face menu. In the Connect IQ app, open the installed watch face’s **Settings**, make your choices, then save and sync again.
+
+If you used a private test build, set up the store version from Connect IQ on your phone. The private builds use different app IDs, so their settings do not transfer. Store users configure their own optional integrations in the app settings. Keep private `.SET` files and API keys out of GitHub, support requests, and screenshots.
 
 ## Basic watch face
-Select Energy Glucose XL on your watch. Time respects 12/24-hour settings. Yellow notification count is Garmin's active smart-notification count, hidden at zero. The normal face shows steps and watch battery when the optional fields are disabled. On AMOLED, the dimmed always-on display shows only the time; Enduro 3 has a high-contrast MIP layout that keeps the full face visible in low-power mode. Device background updates and availability still vary.
 
-Open Connect IQ on your phone, select your installed watch face, then Settings. Select accent colour and always-on display as desired. Save settings and allow the phone and watch to sync. No credentials are required for ordinary use.
+The clock follows the watch’s 12/24-hour setting. The yellow smart-notification counter is hidden at zero. The normal face shows steps and watch battery when the optional fields are disabled. Use Connect IQ settings to choose the accent colour and always-on display preference. Ordinary use requires no credentials.
+
+On **fēnix 8 Pro (47 mm AMOLED)**, the dimmed always-on display shows the time in the original store release. Version **1.0.3** adds date, steps and watch battery to that display when always-on is enabled. On **Enduro 3**, the high-contrast MIP layout keeps the full face visible in low-power mode. Background update availability varies by device.
 
 ## Optional glucose (Android)
 1. Use a functioning xDrip+ setup on your Android phone. For a follower, ensure the person whose data you view has consented to sharing it with you.
@@ -36,7 +47,7 @@ This release supports reading a JSON snapshot from one Homey Logic text variable
    - https://YOUR-LOCAL-HOST.homey.homeylocal.com/api/manager/logic/variable/YOUR-VARIABLE-UUID
    Replace all placeholders; use lower-case hostname and UUID, no trailing slash, query string or other path. The app deliberately refuses arbitrary hosts, ports, plain HTTP, and invalid UUIDs. Availability of Homey's relay and access via Garmin Connect depend on the Homey model/firmware and network; not all installations are tested.
 3. Test a read of that exact URL with an Authorization: Bearer API key in a trusted local tool (never place the key in the URL or share screenshots of it). A successful response is an object containing the text variable's own id and a string in value. 403 means verify permission/API key; 401 means verify credentials. Keep the key private.
-4. Enable Homey in Energy Glucose XL's Connect IQ settings, enter the HTTPS variable URL and the key (masked password field), set price unit such as ct, p, or öre. Save and allow sync. No .SET file creation is necessary for the supported store installation. Disable Homey to stop fetching. The face refreshes through Garmin background activity roughly every five minutes, not on demand. A snapshot older than 15 minutes is hidden; last values inside that window may be marked offline. This is supplementary information, not an alarm.
+4. Enable Homey in Energy Glucose XL's Connect IQ settings, enter your own HTTPS variable URL and dedicated read-only key in the masked password field, set price unit such as ct, p, or öre. Save and allow sync. No .SET file creation is necessary for the supported store installation. Disable Homey to stop fetching. The face refreshes through Garmin background activity roughly every five minutes, not on demand. A snapshot older than 15 minutes is hidden; last values inside that window may be marked offline. This is supplementary information, not an alarm.
 5. Optional: install **Energy XL Home** separately, open it once, enable Homey in its own settings, enter the same URL/key/unit. Both apps use their own settings. For two vehicles, enable vehicle fields and enter their display labels; otherwise outdoor temperature is shown. Press START inside the detail app to refresh, or wait about a minute while open. Long-press the home battery field on the watch face to open the companion when available; the app can also be opened from the application list.
 
 If disabling permanently, revoke the API key in Homey, clear URL/key or uninstall the apps, and remove your snapshot Flow/script/variable if no longer needed. Settings changes may clear cached data. Use the public Connect IQ Store versions of both apps to change settings from the phone. The older private beta and USB builds use different app IDs; settings will not transfer automatically.
